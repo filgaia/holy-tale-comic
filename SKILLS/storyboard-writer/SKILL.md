@@ -9,6 +9,8 @@ Read one approved `chapters/chNN/page-script.json`, the related `chapters/chNN/p
 
 Produce `chapters/chNN/storyboard.json`. This is a page-by-page storyboard derived from the approved manga page script, not a replacement for it and not the final image2 prompt. The manga page director converts it into precise whole-page director briefs before image generation.
 
+For the Spanish edition, include a `cover` section with the work title `Holy Tale: el secreto de las piedras`, the exact chapter line `Capítulo <Roman numeral>: <Spanish chapter title>`, and one representative chapter illustration. Record its source span or beat, visual reference paths and versions, lettering placement and safe area, `adaptation_added` notes, and `finished-pages/page-000.png` as the target. Include the cover in storyboard review. Existing approved interiors can use `cover/storyboard.json` as a cover section so their approval remains traceable.
+
 Each planned panel/beat must include:
 
 - page and panel numbers

@@ -2,10 +2,10 @@
   "project": {
     "mode": "private_experiment",
     "rights_status": "user_uploaded_source_for_private_testing",
-    "target_language": "en",
+    "target_language": "es",
     "target_format": "manga_page",
     "automation_level": 3,
-    "chapter_scope": "single_chapter_pilot",
+    "chapter_scope": "full_book",
     "human_review": true
   },
   "input": {
@@ -31,7 +31,13 @@
     },
     "minimum_short_edge_px": 2048,
     "reading_direction": "left-to-right",
-    "panel_gutter_px": 8
+    "panel_gutter_px": 8,
+    "cover": {
+      "required": true,
+      "work_title": "Holy Tale: el secreto de las piedras",
+      "chapter_title_pattern": "Capítulo {roman}: {spanish_chapter_title}",
+      "filename": "page-000.png"
+    }
   },
   "approvals": {
     "visual_bible_required": true,
@@ -52,6 +58,7 @@
     "pdf": true,
     "cbz": true,
     "web_reader": false,
-    "print_ready": false
+    "print_ready": false,
+    "filename_pattern": "{roman} - {spanish_chapter_title}.{extension}"
   }
 }

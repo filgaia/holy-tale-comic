@@ -40,12 +40,18 @@ def _write_pdf(pages: list[Path], pdf_path: Path) -> None:
         with Image.open(page) as image:
             images.append(image.convert("RGB").copy())
     first, rest = images[0], images[1:]
-    first.save(pdf_path, save_all=True, append_images=rest)
-    for image in images:
-        image.close()
+    options = {}
+    if pages[0].name == "page-000.png":
+        options = {"resolution": 300, "quality": 95, "subsampling": 0}
+    try:
+        first.save(pdf_path, save_all=True, append_images=rest, **options)
+    finally:
+        for image in images:
+            image.close()
 
 
 def _write_cbz(pages: list[Path], cbz_path: Path) -> None:
+    first_number = 0 if pages[0].name == "page-000.png" else 1
     with zipfile.ZipFile(cbz_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for index, page in enumerate(pages, start=1):
+        for index, page in enumerate(pages, start=first_number):
             archive.write(page, arcname=f"page-{index:03d}{page.suffix.lower()}")
