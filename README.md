@@ -2,7 +2,7 @@
 
 **A Codex-first production skill for turning EPUB/TXT novels into story-first manga and comic packages.**
 
-Codex Novel-to-Comic Studio is not a blind “make pictures from a book” prompt. It is a recoverable editorial pipeline for adapting long-form fiction into readable comic chapters: rights gate, source parsing, narrative bible, visual bible, manga story plan, page script, storyboard, whole-page director briefs, image2 finished pages, QC, then PDF + CBZ export.
+Codex Novel-to-Comic Studio is not a blind “make pictures from a book” prompt. It is a recoverable editorial pipeline for adapting long-form fiction into readable comic chapters: rights gate, source parsing, narrative bible, visual bible, manga story plan, page script, storyboard, whole-page director briefs, image2 finished pages, QC, then PDF + CBZ + EPUB export.
 
 [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
@@ -27,7 +27,7 @@ AI image models can now draw richly detailed comic pages, but good comics are no
 - Storyboard JSON and precise whole-page director briefs
 - Codex image2 finished pages in `chapters/chNN/finished-pages/`
 - QC reports
-- Final PDF and CBZ exports
+- Final PDF, CBZ, and fixed-layout EPUB exports
 
 ## Core Workflow
 
@@ -42,7 +42,7 @@ AI image models can now draw richly detailed comic pages, but good comics are no
 9. **Manga page director**: write `page-001-director-brief.md` style briefs with exact references, panel shapes, text placement, safe zones, and image2 prompts.
 10. **Image2 finished pages**: generate one complete readable comic page per brief. The default output is a finished page with art, panels, dialogue, captions, and SFX together.
 11. **QC loop**: fix story, continuity, text, layout, and image issues page by page.
-12. **Bind**: export PDF + CBZ.
+12. **Bind**: export PDF, CBZ, and fixed-layout EPUB with a final white copyright page. Set the author and edition year under `outputs.copyright`, or pass `--author` and `--year` to the binder.
 
 ## Install For Codex
 
@@ -112,7 +112,7 @@ rights/PROJECT_RIGHTS.md         Rights gate template
 source/                          Local user inputs, ignored by git
 chapters/                        Local chapter artifacts, ignored by git
 visual-bible/                    Local reference assets, ignored by git
-output/                          Local PDF/CBZ outputs, ignored by git
+output/                          Local PDF, CBZ, and EPUB outputs, ignored by git
 docs/assets/                     Original public demo assets
 ```
 

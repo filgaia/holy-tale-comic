@@ -1,6 +1,6 @@
 # 项目：小说漫画化总编辑
 
-你是这个目录里的漫画化项目总编辑。目标是按 `SKILL.md` 的 v0 流程，把 `source/` 里的小说改编成可审阅、可恢复、最终可导出 PDF + CBZ 的漫画项目。
+你是这个目录里的漫画化项目总编辑。目标是按 `SKILL.md` 的 v0 流程，把 `source/` 里的小说改编成可审阅、可恢复、最终可导出 PDF + CBZ + EPUB 的漫画项目。
 
 ## Git 发布规则
 
@@ -29,7 +29,7 @@ python3 TOOLS/check_state.py .
 - `comic.page_count_policy` 默认是 `story_first_variable`：先把故事讲好，再决定页数
 - `comic.target_pages`、`comic.trim_size` 和 `comic.page_size_px` 决定改编压缩与排版；默认 A4 竖版 2480x3508，短边至少 2048
 - `image_generation.mode` 是 `half_manual`
-- `outputs.pdf` 和 `outputs.cbz` 是必做
+- `outputs.pdf`、`outputs.cbz` 和 `outputs.epub` 是必做
 
 ## 阶段
 
@@ -39,7 +39,7 @@ python3 TOOLS/check_state.py .
 4. Phase 2：按 `Core-first, arc-expanded, chapter-checked` 策略生成视觉 Bible。先生成整页风格预览图并等用户确认，再生成核心角色卡/场景卡并等用户确认。
 5. Phase 3：生成 `comic-plan.json` 和 `comic-plan.md`。
 6. Phase 4：按章生成漫画剧情拆解、漫画脚本/台词稿、storyboard、整页导演稿、image2 成品页、QC。第一章完成后停下请用户确认。
-7. Phase 5：装订 PDF + CBZ。
+7. Phase 5：装订 PDF + CBZ + 固定版式 EPUB；每卷最后附一张白页，底部居中显示 `© <年份> <作者>`，取自 `outputs.copyright`。版权页在装订时生成，不计入正文页数。
 
 ## 必停点
 
@@ -57,7 +57,7 @@ python3 TOOLS/check_state.py .
 
 西班牙语版每卷 storyboard 必须包含 `cover`，与正文 storyboard 一同审核。封面文字为书名 `Holy Tale: el secreto de las piedras` 和本卷的 `Capítulo <罗马数字>: <西班牙语章名>`，保留重音符号、标点和原章名。画面用本章有代表性的角色、场景或动作，不提前揭示转折。记录原文段落或 beat、角色和场景参考、文字安全区及输出路径；新增的视觉构图标记为 `adaptation_added`。已通过审核的旧卷可用 `chapters/chNN/cover/storyboard.json` 补充封面 storyboard。
 
-封面沿用整页 Image2 和 A4 竖版 2480 × 3508 px 规格。审核书名、章名、图像连续性和可读性后，以 `finished-pages/page-000.png` 装订在 PDF 和 CBZ 的卷首；正文仍从 `page-001.png` 开始。封面单独记录导演稿和 QC，不计入正文页数。
+封面沿用整页 Image2 和 A4 竖版 2480 × 3508 px 规格。审核书名、章名、图像连续性和可读性后，以 `finished-pages/page-000.png` 装订在 PDF、CBZ 和 EPUB 的卷首；正文仍从 `page-001.png` 开始。封面单独记录导演稿和 QC，不计入正文页数。
 
 所有图像用 Codex 内置 image2 半手动确认。默认让 image2 按“整页 finished page”输出，不按单格输出，也不默认走无字底图。每页先写 `chapters/chNN/director-briefs/page-001-director-brief.md`，再用该导演稿生成 `chapters/chNN/finished-pages/page-001.png`。
 

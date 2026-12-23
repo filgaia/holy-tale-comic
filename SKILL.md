@@ -1,6 +1,6 @@
 ---
 name: novel-to-comic
-description: Convert long-form fiction from TXT or EPUB into a recoverable comic production project. Use when the user wants to adapt a novel into manga/comic pages, create story bibles, visual bibles, storyboard JSON, image-generation task sheets, PDF/CBZ outputs, or continue an existing novel-to-comic project from filesystem state.
+description: Convert long-form fiction from TXT or EPUB into a recoverable comic production project. Use when the user wants to adapt a novel into manga/comic pages, create story bibles, visual bibles, storyboard JSON, image-generation task sheets, PDF/CBZ/EPUB outputs, or continue an existing novel-to-comic project from filesystem state.
 ---
 
 # Novel To Comic
@@ -50,7 +50,7 @@ Use a **Core-first, arc-expanded, chapter-checked** strategy.
 9. **Generate finished pages**: use image2 once per page from the director brief. Save readable complete pages directly to `chapters/chNN/finished-pages/page-001.png`.
 10. **Fallback separate layers only if needed**: if image2 text is wrong, create `page-art/` and repair with deterministic lettering or regenerate the page with a stricter director brief.
 11. **QA and regeneration loop**: create `chapters/chNN/qc-report.json`. High-severity story, continuity, image, layout, or text issues must be fixed before approval.
-12. **Bind**: export PDF + CBZ from finished pages.
+12. **Bind**: export PDF, CBZ, and fixed-layout EPUB from finished pages. Append one white copyright page per export with a centered footer, `© <year> <author>`, from `outputs.copyright`. Generate the sheet during binding and exclude it from the narrative page count.
 
 ## Spanish Edition Cover
 
@@ -59,7 +59,7 @@ Include a `cover` entry in each Spanish chapter's `storyboard.json` and show it 
 - Set the exact work title to **Holy Tale: el secreto de las piedras**. Set the chapter line to **Capítulo <Roman numeral>: <Spanish chapter title>**, preserving accents and punctuation. A line break may separate the work title from its subtitle.
 - Choose one representative, spoiler-conscious chapter image. Record the source paragraph or beat, exact reference paths and versions, illustration and lettering placement, and any composition marked `adaptation_added`.
 - After storyboard review and the applicable visual approvals, prepare `chapters/chNN/cover/director-brief.md` and generate the finished, lettered cover with Image2. Apply the same A4 portrait and visual continuity rules as the interior. Check both titles in Spanish, image continuity and legibility in the cover's QC report.
-- Save the approved cover as `chapters/chNN/finished-pages/page-000.png` and bind it first in both PDF and CBZ. Keep the interior files, source references and narrative page count starting at `page-001.png`.
+- Save the approved cover as `chapters/chNN/finished-pages/page-000.png` and bind it first in PDF, CBZ, and EPUB. Keep the interior files, source references and narrative page count starting at `page-001.png`.
 
 ## Manga Story Adaptation Contract
 

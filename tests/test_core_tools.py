@@ -372,6 +372,8 @@ class StateTests(unittest.TestCase):
             (root / "output").mkdir()
             (root / "output" / "book.pdf").write_text("fake", encoding="utf-8")
             (root / "output" / "book.cbz").write_text("fake", encoding="utf-8")
+            self.assertEqual(detect_state(root)["next_phase"], "phase5_bind")
+            (root / "output" / "book.epub").write_text("fake", encoding="utf-8")
             state = detect_state(root)
             self.assertEqual(state["next_phase"], "complete")
 
@@ -398,7 +400,7 @@ class StateTests(unittest.TestCase):
 
             cover_mtime = (chapter / "finished-pages/page-000.png").stat().st_mtime_ns
             old_mtime = cover_mtime - 10_000_000_000
-            exports = [root / "output/book.pdf", root / "output/book.cbz"]
+            exports = [root / "output" / f"book.{extension}" for extension in ("pdf", "cbz", "epub")]
             for export in exports:
                 os.utime(export, ns=(old_mtime, old_mtime))
             self.assertEqual(detect_state(root)["next_phase"], "phase5_bind")

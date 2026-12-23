@@ -116,12 +116,15 @@ def _detect_chapter_state(project_root: Path) -> dict[str, str] | None:
 
     if chapter_dirs:
         output_dir = project_root / "output"
-        if all(
-            any(export.stat().st_mtime_ns >= newest_cover_mtime for export in output_dir.glob(pattern))
-            for pattern in ("*.pdf", "*.cbz")
-        ):
+        formats = (".pdf", ".cbz", ".epub")
+        present = {
+            (export.stem, export.suffix)
+            for export in output_dir.iterdir()
+            if export.is_file() and export.stat().st_mtime_ns >= newest_cover_mtime
+        } if output_dir.is_dir() else set()
+        if any(all((stem, fmt) in present for fmt in formats) for stem, _ in present):
             return {"next_phase": "complete", "missing": ""}
-        return {"next_phase": "phase5_bind", "missing": "output/*.pdf and output/*.cbz"}
+        return {"next_phase": "phase5_bind", "missing": "matching PDF, CBZ, and EPUB in output/"}
     return None
 
 

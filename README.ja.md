@@ -22,7 +22,7 @@ Demo PDF: [demo-original-one-page.pdf](docs/assets/demo-original-one-page.pdf)
 8. Storyboard and whole-page director briefs
 9. Codex image2 finished pages
 10. QC and targeted regeneration
-11. PDF + CBZ binding
+11. PDF、CBZ、固定レイアウト EPUB に書き出し、巻末に白地の著作権ページを追加する
 
 ## Quick Start
 
